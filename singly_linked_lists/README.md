@@ -1,0 +1,39 @@
+# Singly Linked Lists
+
+This directory contains C programs that implement and manipulate singly linked lists (`list_t`).
+
+## Data structure
+
+```c
+typedef struct list_s
+{
+	char *str;
+	unsigned int len;
+	struct list_s *next;
+} list_t;
+```
+
+## Files
+
+| File | Description |
+|------|-------------|
+| `lists.h` | Header file with the `list_t` structure and function prototypes |
+| `0-print_list.c` | `print_list`: prints all elements of a `list_t` list and returns the number of nodes |
+
+## Function: print_list
+
+Prototype: `size_t print_list(const list_t *h);`
+
+- Prints each node as `[len] str`.
+- If `str` is `NULL`, prints `[0] (nil)`.
+- Returns the number of nodes.
+
+## Compilation
+
+```bash
+gcc -Wall -pedantic -Werror -Wextra -std=gnu89 0-main.c 0-print_list.c -o a
+```
+
+## Author
+
+KHALID-115
