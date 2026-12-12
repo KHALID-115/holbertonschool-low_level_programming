@@ -3,6 +3,36 @@
 #include "hash_tables.h"
 
 /**
+ * add_node - creates a node and adds it at the beginning of a list
+ * @head: pointer to the head of the list
+ * @key: the key
+ * @value: the value (already duplicated)
+ *
+ * Return: 1 if it succeeded, 0 otherwise
+ */
+static int add_node(hash_node_t **head, const char *key, char *value)
+{
+	hash_node_t *new;
+
+	new = malloc(sizeof(hash_node_t));
+	if (new == NULL)
+		return (0);
+
+	new->key = strdup(key);
+	if (new->key == NULL)
+	{
+		free(new);
+		return (0);
+	}
+
+	new->value = value;
+	new->next = *head;
+	*head = new;
+
+	return (1);
+}
+
+/**
  * hash_table_set - adds an element to the hash table
  * @ht: the hash table
  * @key: the key (cannot be an empty string)
@@ -12,7 +42,7 @@
  */
 int hash_table_set(hash_table_t *ht, const char *key, const char *value)
 {
-	hash_node_t *node, *new;
+	hash_node_t *node;
 	unsigned long int index;
 	char *value_copy;
 
@@ -36,24 +66,11 @@ int hash_table_set(hash_table_t *ht, const char *key, const char *value)
 		}
 	}
 
-	new = malloc(sizeof(hash_node_t));
-	if (new == NULL)
+	if (!add_node(&ht->array[index], key, value_copy))
 	{
 		free(value_copy);
 		return (0);
 	}
-
-	new->key = strdup(key);
-	if (new->key == NULL)
-	{
-		free(value_copy);
-		free(new);
-		return (0);
-	}
-
-	new->value = value_copy;
-	new->next = ht->array[index];
-	ht->array[index] = new;
 
 	return (1);
 }
