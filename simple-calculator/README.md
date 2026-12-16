@@ -24,3 +24,10 @@ gcc -Wall -Wextra -Werror -pedantic -std=gnu89 calculator.c -o calculator
 ## Author
 
 Khalid
+
+## Number type
+
+The calculator uses decimal numbers (double) for every operation.
+Results are printed with up to 10 significant digits, without trailing
+zeros (for example 35, -15, 2.5). Division by zero prints
+"Error: division by zero".

@@ -20,7 +20,8 @@ void print_menu(void)
  */
 int main(void)
 {
-	int choice, a, b;
+	int choice;
+	double a, b;
 
 	print_menu();
 
@@ -43,22 +44,23 @@ int main(void)
 			continue;
 		}
 
-		if (choice >= 1 && choice <= 3)
-		{
-			printf("A: ");
-			if (scanf("%d", &a) != 1)
-				return (1);
-			printf("B: ");
-			if (scanf("%d", &b) != 1)
-				return (1);
+		printf("A: ");
+		if (scanf("%lf", &a) != 1)
+			return (1);
+		printf("B: ");
+		if (scanf("%lf", &b) != 1)
+			return (1);
 
-			if (choice == 1)
-				printf("Result: %d\n", a + b);
-			else if (choice == 2)
-				printf("Result: %d\n", a - b);
-			else
-				printf("Result: %d\n", a * b);
-		}
+		if (choice == 1)
+			printf("Result: %.10g\n", a + b);
+		else if (choice == 2)
+			printf("Result: %.10g\n", a - b);
+		else if (choice == 3)
+			printf("Result: %.10g\n", a * b);
+		else if (b == 0)
+			printf("Error: division by zero\n");
+		else
+			printf("Result: %.10g\n", a / b);
 	}
 
 	return (0);
