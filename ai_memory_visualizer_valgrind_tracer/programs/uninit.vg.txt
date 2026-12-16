@@ -1,0 +1,20 @@
+==614== Memcheck, a memory error detector
+==614== Copyright (C) 2002-2017, and GNU GPL'd, by Julian Seward et al.
+==614== Using Valgrind-3.18.1 and LibVEX; rerun with -h for copyright info
+==614== Command: ./uninit
+==614== 
+==614== Conditional jump or move depends on uninitialised value(s)
+==614==    at 0x1091AC: main (uninit.c:8)
+==614==  Uninitialised value was created by a heap allocation
+==614==    at 0x4848899: malloc (in /usr/libexec/valgrind/vgpreload_memcheck-amd64-linux.so)
+==614==    by 0x10919E: main (uninit.c:6)
+==614== 
+==614== 
+==614== HEAP SUMMARY:
+==614==     in use at exit: 0 bytes in 0 blocks
+==614==   total heap usage: 1 allocs, 1 frees, 16 bytes allocated
+==614== 
+==614== All heap blocks were freed -- no leaks are possible
+==614== 
+==614== For lists of detected and suppressed errors, rerun with: -s
+==614== ERROR SUMMARY: 1 errors from 1 contexts (suppressed: 0 from 0)
